@@ -1,0 +1,11 @@
+<template>
+    <div lwc:if={hasErrors} class="slds-notify slds-notify_alert slds-alert_error slds-m-bottom_small" role="alert">
+        <span class="slds-icon_container slds-icon-utility-error slds-m-right_x-small">
+            <svg class="slds-icon slds-icon_x-small" aria-hidden="true"><use xlink:href={errorHref}></use></svg>
+        </span>
+        <div>
+            <h2>We hit a snag.</h2>
+            <template for:each={errors} for:item="e"><p key={e.key}>{e.message}</p></template>
+        </div>
+    </div>
+</template>

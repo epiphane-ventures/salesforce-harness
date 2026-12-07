@@ -1,0 +1,1 @@
+<aura:event type="APPLICATION"><aura:attribute name="source" type="String"/></aura:event>

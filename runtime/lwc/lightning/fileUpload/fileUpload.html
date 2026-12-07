@@ -1,0 +1,21 @@
+<template>
+    <div class="slds-form-element">
+        <span class={labelCls}>{label}</span>
+        <div class="slds-form-element__control">
+            <div class="slds-file-selector slds-file-selector_files">
+                <div class={dropzoneClass} ondragover={handleDragOver} ondragleave={handleDragLeave} ondrop={handleDrop}>
+                    <input type="file" class="slds-file-selector__input slds-assistive-text" id="file-upload" name={name} accept={acceptString} multiple={multiple} disabled={isDisabled} onchange={handleChange} />
+                    <label class="slds-file-selector__body" for="file-upload">
+                        <span class="slds-file-selector__button slds-button slds-button_neutral">
+                            <svg class="slds-button__icon slds-button__icon_left" aria-hidden="true"><use xlink:href={uploadHref}></use></svg>Upload Files
+                        </span>
+                        <span class="slds-file-selector__text slds-medium-show">Or drop files</span>
+                    </label>
+                </div>
+            </div>
+            <div lwc:if={uploading} class="slds-is-relative slds-m-top_x-small" style="height:2rem">
+                <lightning-spinner size="small" alternative-text="Uploading"></lightning-spinner>
+            </div>
+        </div>
+    </div>
+</template>

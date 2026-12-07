@@ -1,0 +1,47 @@
+<template>
+    <div class={formClass} role="group">
+        <span class={legendClass}><abbr lwc:if={required} class="slds-required" title="required">* </abbr>{label}</span>
+        <lightning-helptext lwc:if={fieldLevelHelp} content={fieldLevelHelp}></lightning-helptext>
+        <div class="slds-form-element__control">
+            <div class="slds-dueling-list">
+                <div class="slds-dueling-list__column">
+                    <span class="slds-form-element__label">{sourceLabel}</span>
+                    <div class="slds-dueling-list__options" style={listStyle}>
+                        <ul class="slds-listbox slds-listbox_vertical" role="listbox" aria-multiselectable="true">
+                            <template for:each={sourceItems} for:item="o">
+                                <li key={o.key} role="presentation" class="slds-listbox__item">
+                                    <div class="slds-listbox__option slds-listbox__option_plain slds-media slds-media_small slds-media_inline" role="option" tabindex="0" aria-selected={o.ariaSelected} data-value={o.key} onclick={handleOptionClick} ondblclick={moveRight}>
+                                        <span class="slds-media__body"><span class="slds-truncate" title={o.label}>{o.label}</span></span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+                <div class="slds-dueling-list__column">
+                    <lightning-button-icon icon-name="utility:right" variant="container" alternative-text={addButtonLabel} disabled={disabled} onclick={moveRight}></lightning-button-icon>
+                    <lightning-button-icon icon-name="utility:left" variant="container" alternative-text={removeButtonLabel} disabled={disabled} onclick={moveLeft}></lightning-button-icon>
+                </div>
+                <div class="slds-dueling-list__column">
+                    <span class="slds-form-element__label">{selectedLabel}</span>
+                    <div class="slds-dueling-list__options" style={listStyle}>
+                        <ul class="slds-listbox slds-listbox_vertical" role="listbox" aria-multiselectable="true">
+                            <template for:each={selectedItems} for:item="o">
+                                <li key={o.key} role="presentation" class="slds-listbox__item">
+                                    <div class="slds-listbox__option slds-listbox__option_plain slds-media slds-media_small slds-media_inline" role="option" tabindex="0" aria-selected={o.ariaSelected} data-value={o.key} onclick={handleOptionClick} ondblclick={moveLeft}>
+                                        <span class="slds-media__body"><span class="slds-truncate" title={o.label}>{o.label}</span></span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+                <div lwc:if={showReorder} class="slds-dueling-list__column">
+                    <lightning-button-icon icon-name="utility:up" variant="container" alternative-text={upButtonLabel} disabled={disabled} onclick={moveUp}></lightning-button-icon>
+                    <lightning-button-icon icon-name="utility:down" variant="container" alternative-text={downButtonLabel} disabled={disabled} onclick={moveDown}></lightning-button-icon>
+                </div>
+            </div>
+        </div>
+        <div lwc:if={helpMessage} class="slds-form-element__help">{helpMessage}</div>
+    </div>
+</template>

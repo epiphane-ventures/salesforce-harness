@@ -1,0 +1,12 @@
+<template>
+    <li class={itemClass} role="presentation">
+        <a href={linkHref} target={target} role="menuitem" aria-disabled={ariaDisabled} aria-checked={ariaChecked} onclick={handleClick}>
+            <span class="slds-truncate" title={label}>
+                <svg lwc:if={hasCheck} class={checkClass} aria-hidden="true"><use xlink:href={checkHref}></use></svg>
+                <svg lwc:if={prefixIconName} class="slds-icon slds-icon_x-small slds-icon-text-default slds-m-right_x-small" aria-hidden="true"><use xlink:href={prefixHref}></use></svg>
+                {label}
+            </span>
+            <svg lwc:if={iconName} class="slds-icon slds-icon_x-small slds-icon-text-default slds-m-left_small slds-shrink-none" aria-hidden="true"><use xlink:href={suffixHref}></use></svg>
+        </a>
+    </li>
+</template>

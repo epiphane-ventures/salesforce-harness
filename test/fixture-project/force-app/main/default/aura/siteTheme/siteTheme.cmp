@@ -1,0 +1,11 @@
+<aura:component implements="forceCommunity:themeLayout" access="global">
+    <aura:attribute name="navBar" type="Aura.Component[]" required="false"/>
+    <aura:attribute name="profileMenu" type="Aura.Component[]" required="false"/>
+    <aura:attribute name="search" type="Aura.Component[]" required="false"/>
+    <div class="site">
+        <header class="site-header"><span class="site-logo">SITE</span>{!v.search}{!v.profileMenu}</header>
+        <div class="site-nav">{!v.navBar}</div>
+        <main class="site-main">{!v.body}</main>
+        <footer class="site-footer">Footer text</footer>
+    </div>
+</aura:component>

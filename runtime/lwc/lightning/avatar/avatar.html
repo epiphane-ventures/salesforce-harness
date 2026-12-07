@@ -1,0 +1,7 @@
+<template>
+    <span class={avatarClass}>
+        <img lwc:if={showImage} src={src} alt={alternativeText} title={alternativeText} onerror={handleError} />
+        <abbr lwc:elseif={showInitials} class={initialsClass} title={alternativeText}>{initials}</abbr>
+        <lightning-icon lwc:else icon-name={fallbackIconName} alternative-text={alternativeText}></lightning-icon>
+    </span>
+</template>

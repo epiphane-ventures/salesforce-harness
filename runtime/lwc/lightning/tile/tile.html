@@ -1,0 +1,15 @@
+<template>
+    <article class={tileClass}>
+        <template lwc:if={isMedia}>
+            <div class="slds-media__figure"><slot name="media"></slot></div>
+            <div class="slds-media__body">
+                <h3 class="slds-tile__title slds-truncate" title={label}><a href={linkHref}>{label}</a></h3>
+                <div class="slds-tile__detail"><slot></slot></div>
+            </div>
+        </template>
+        <template lwc:else>
+            <h3 class="slds-tile__title slds-truncate" title={label}><a href={linkHref}>{label}</a></h3>
+            <div class="slds-tile__detail"><slot></slot></div>
+        </template>
+    </article>
+</template>

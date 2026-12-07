@@ -1,0 +1,13 @@
+<template>
+    <span class={pillClass}>
+        <slot></slot>
+        <a lwc:if={href} href={href} class="slds-pill__action" title={label}>
+            <span class="slds-pill__label">{label}</span>
+        </a>
+        <span lwc:else class="slds-pill__label" title={label}>{label}</span>
+        <button class="slds-button slds-button_icon slds-pill__remove" type="button" title="Remove" onclick={handleRemove}>
+            <svg class="slds-button__icon" aria-hidden="true"><use xlink:href={closeHref}></use></svg>
+            <span class="slds-assistive-text">Remove</span>
+        </button>
+    </span>
+</template>

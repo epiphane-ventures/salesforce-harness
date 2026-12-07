@@ -1,0 +1,6 @@
+.THIS { border: t('1px solid ' + colorBorder); border-radius: t(cardRadius); overflow: hidden; font-family: token(fontFamily); color: t(colorTextDefault); max-width: 560px; }
+.THIS .hero { background: t(heroBackground); color: token(colorTextInverse); padding: 16px 20px; }
+.THIS .heading { font-size: 20px; font-weight: 700; }
+.THIS .body { padding: 12px 20px 16px; }
+.THIS .body a { color: var(--lwc-colorTextLink); }
+.THIS .err { color: t(colorTextError); }

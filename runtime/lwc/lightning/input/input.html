@@ -1,0 +1,90 @@
+<template>
+    <!-- checkbox -->
+    <template lwc:if={isCheckbox}>
+        <div class={formClass}>
+            <div class="slds-form-element__control">
+                <div class="slds-checkbox">
+                    <abbr lwc:if={required} class="slds-required" title="required">*</abbr>
+                    <input type="checkbox" id="cb" name={name} value={value} checked={checked} required={required} disabled={disabled} aria-describedby="cb-help" onchange={handleCheck} onfocus={handleFocus} onblur={handleBlur} />
+                    <label class="slds-checkbox__label" for="cb">
+                        <span class="slds-checkbox_faux"></span>
+                        <span class={inlineLabelClass}>{label}</span>
+                    </label>
+                    <lightning-helptext lwc:if={showHelp} content={fieldLevelHelp}></lightning-helptext>
+                </div>
+            </div>
+            <div lwc:if={helpMessage} id="cb-help" class="slds-form-element__help">{helpMessage}</div>
+        </div>
+    </template>
+    <!-- toggle -->
+    <template lwc:elseif={isToggle}>
+        <div class={formClass}>
+            <label class="slds-checkbox_toggle slds-grid">
+                <span class={toggleLabelClass}><abbr lwc:if={required} class="slds-required" title="required">*</abbr>{label}</span>
+                <input type="checkbox" name={name} value={value} checked={checked} required={required} disabled={disabled} aria-describedby="toggle-desc" onchange={handleCheck} onfocus={handleFocus} onblur={handleBlur} />
+                <span id="toggle-desc" class="slds-checkbox_faux_container" aria-live="assertive">
+                    <span class="slds-checkbox_faux"></span>
+                    <span class="slds-checkbox_on">{messageToggleActive}</span>
+                    <span class="slds-checkbox_off">{messageToggleInactive}</span>
+                </span>
+            </label>
+            <div lwc:if={helpMessage} class="slds-form-element__help">{helpMessage}</div>
+        </div>
+    </template>
+    <!-- checkbox-button -->
+    <template lwc:elseif={isCheckboxButton}>
+        <div class="slds-checkbox_add-button">
+            <input class="slds-assistive-text" type="checkbox" id="cbb" name={name} value={value} checked={checked} disabled={disabled} onchange={handleCheck} onfocus={handleFocus} onblur={handleBlur} />
+            <label for="cbb" class="slds-checkbox_faux"><span class="slds-assistive-text">{label}</span></label>
+        </div>
+    </template>
+    <!-- radio -->
+    <template lwc:elseif={isRadio}>
+        <div class={formClass}>
+            <div class="slds-form-element__control">
+                <span class="slds-radio">
+                    <input type="radio" id="radio" name={name} value={value} checked={checked} required={required} disabled={disabled} onchange={handleCheck} onfocus={handleFocus} onblur={handleBlur} />
+                    <label class="slds-radio__label" for="radio">
+                        <span class="slds-radio_faux"></span>
+                        <span class={inlineLabelClass}>{label}</span>
+                    </label>
+                </span>
+            </div>
+        </div>
+    </template>
+    <!-- file -->
+    <template lwc:elseif={isFile}>
+        <div class={formClass}>
+            <span class={labelCls}><abbr lwc:if={required} class="slds-required" title="required">*</abbr>{label}</span>
+            <div class="slds-form-element__control">
+                <div class="slds-file-selector slds-file-selector_files">
+                    <div class="slds-file-selector__dropzone">
+                        <input type="file" class="slds-file-selector__input slds-assistive-text" id="file" name={name} accept={accept} multiple={multiple} disabled={disabled} required={required} onchange={handleFiles} />
+                        <label class="slds-file-selector__body" for="file">
+                            <span class="slds-file-selector__button slds-button slds-button_neutral">
+                                <svg class="slds-button__icon slds-button__icon_left" aria-hidden="true"><use xlink:href={uploadHref}></use></svg>Upload Files
+                            </span>
+                            <span class="slds-file-selector__text slds-medium-show">Or drop files</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div lwc:if={helpMessage} class="slds-form-element__help">{helpMessage}</div>
+        </div>
+    </template>
+    <!-- text-like -->
+    <template lwc:else>
+        <div class={formClass}>
+            <label class={labelCls} for="input"><abbr lwc:if={required} class="slds-required" title="required">* </abbr>{label}</label>
+            <lightning-helptext lwc:if={showHelp} content={fieldLevelHelp}></lightning-helptext>
+            <div class={controlClass}>
+                <svg lwc:if={isSearch} class="slds-icon slds-input__icon slds-input__icon_left slds-icon-text-default" aria-hidden="true"><use xlink:href={searchHref}></use></svg>
+                <input class="slds-input" id="input" type={nativeType} name={name} value={inputValue} placeholder={placeholder}
+                    required={required} disabled={disabled} readonly={readOnly} min={min} max={max} step={computedStep}
+                    pattern={pattern} maxlength={maxLength} minlength={minLength} autocomplete={autocomplete} accept={accept}
+                    aria-describedby="help" oninput={handleInput} onchange={handleCommit} onfocus={handleFocus} onblur={handleBlur} />
+            </div>
+            <div lwc:if={helpMessage} id="help" class="slds-form-element__help">{helpMessage}</div>
+        </div>
+    </template>
+</template>

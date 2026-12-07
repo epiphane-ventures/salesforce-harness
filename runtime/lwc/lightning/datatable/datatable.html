@@ -1,0 +1,107 @@
+<template>
+    <div class="slds-scrollable_x" style={containerStyle} onscroll={handleScroll}>
+        <table class="slds-table slds-table_bordered slds-table_cell-buffer" role="grid">
+            <thead lwc:if={showHeader}>
+                <tr class="slds-line-height_reset">
+                    <th lwc:if={showRowNumbers} class="slds-text-align_right" scope="col" style="width:3rem">
+                        <div class="slds-th__action"><span class="slds-assistive-text">Row Number</span></div>
+                    </th>
+                    <th lwc:if={showCheckbox} class="slds-text-align_right" scope="col" style="width:3.25rem">
+                        <div lwc:if={showSelectAll} class="slds-th__action slds-th__action_form">
+                            <div class="slds-checkbox">
+                                <input type="checkbox" id="select-all" checked={allSelected} onchange={handleSelectAll} />
+                                <label class="slds-checkbox__label" for="select-all">
+                                    <span class="slds-checkbox_faux"></span>
+                                    <span class="slds-form-element__label slds-assistive-text">Select All</span>
+                                </label>
+                            </div>
+                        </div>
+                    </th>
+                    <template for:each={headers} for:item="h">
+                        <th key={h.key} class={h.cls} scope="col" style={h.style} aria-sort={h.ariaSort}>
+                            <template lwc:if={h.sortable}>
+                                <a class="slds-th__action slds-text-link_reset" href="#" role="button" tabindex="0" data-index={h.index} onclick={handleSort}>
+                                    <div class="slds-grid slds-grid_vertical-align-center slds-has-flexi-truncate">
+                                        <span class="slds-truncate" title={h.label}>{h.label}</span>
+                                        <span class="slds-icon_container slds-icon-utility-arrowdown">
+                                            <svg class="slds-icon slds-icon-text-default slds-is-sortable__icon" aria-hidden="true"><use xlink:href={h.sortHref}></use></svg>
+                                        </span>
+                                    </div>
+                                </a>
+                            </template>
+                            <template lwc:else>
+                                <div class="slds-th__action"><span class="slds-truncate" title={h.label}>{h.label}</span></div>
+                            </template>
+                        </th>
+                    </template>
+                </tr>
+            </thead>
+            <tbody>
+                <template for:each={rows} for:item="row">
+                    <tr key={row.key} class={row.cls} aria-selected={row.ariaSelected}>
+                        <td lwc:if={showRowNumbers} class="slds-text-align_right">
+                            <span class="slds-row-number slds-text-body_small slds-text-color_weak">{row.number}</span>
+                        </td>
+                        <td lwc:if={showCheckbox} class="slds-text-align_right">
+                            <template lwc:if={isSingleSelect}>
+                                <span class="slds-radio">
+                                    <input type="radio" name={radioName} id={row.cbId} checked={row.selected} data-key={row.key} onchange={handleRowSelect} />
+                                    <label class="slds-radio__label" for={row.cbId}>
+                                        <span class="slds-radio_faux"></span>
+                                        <span class="slds-form-element__label slds-assistive-text">Select row</span>
+                                    </label>
+                                </span>
+                            </template>
+                            <template lwc:else>
+                                <div class="slds-checkbox">
+                                    <input type="checkbox" id={row.cbId} checked={row.selected} disabled={row.selectDisabled} data-key={row.key} onchange={handleRowSelect} />
+                                    <label class="slds-checkbox__label" for={row.cbId}>
+                                        <span class="slds-checkbox_faux"></span>
+                                        <span class="slds-form-element__label slds-assistive-text">Select row</span>
+                                    </label>
+                                </div>
+                            </template>
+                        </td>
+                        <template for:each={row.cells} for:item="cell">
+                            <td key={cell.key} class={cell.tdClass} data-label={cell.dataLabel} role="gridcell">
+                                <div class={cell.wrapClass}>
+                                    <template lwc:if={cell.isButton}>
+                                        <lightning-button label={cell.label} name={cell.name} variant={cell.variant} icon-name={cell.iconName} icon-position={cell.iconPosition}
+                                            title={cell.title} disabled={cell.disabled} data-row={row.key} data-col={cell.col} onclick={handleCellButton}></lightning-button>
+                                    </template>
+                                    <template lwc:elseif={cell.isButtonIcon}>
+                                        <lightning-button-icon icon-name={cell.iconName} alternative-text={cell.alternativeText} title={cell.title} variant={cell.variant}
+                                            name={cell.name} disabled={cell.disabled} data-row={row.key} data-col={cell.col} onclick={handleCellButton}></lightning-button-icon>
+                                    </template>
+                                    <template lwc:elseif={cell.isAction}>
+                                        <lightning-button-menu icon-name="utility:down" icon-size="x-small" variant="border-filled" alternative-text="Show actions"
+                                            menu-alignment={cell.menuAlignment} is-loading={cell.loading} data-row={row.key} data-col={cell.col}
+                                            onopen={handleActionOpen} onselect={handleActionSelect}>
+                                            <template for:each={cell.actions} for:item="a">
+                                                <lightning-menu-item key={a.key} label={a.label} value={a.name} disabled={a.disabled} prefix-icon-name={a.iconName}></lightning-menu-item>
+                                            </template>
+                                        </lightning-button-menu>
+                                    </template>
+                                    <template lwc:elseif={cell.isBoolean}>
+                                        <lightning-icon lwc:if={cell.checked} icon-name="utility:check" size="x-small" alternative-text="True"></lightning-icon>
+                                    </template>
+                                    <template lwc:elseif={cell.isLink}>
+                                        <a href={cell.href} target={cell.target} title={cell.title}>{cell.text}</a>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-icon lwc:if={cell.iconLeft} icon-name={cell.iconName} size="x-small" alternative-text={cell.iconAlternativeText} class="slds-m-right_x-small"></lightning-icon>
+                                        <span title={cell.title}>{cell.text}</span>
+                                        <lightning-icon lwc:if={cell.iconRight} icon-name={cell.iconName} size="x-small" alternative-text={cell.iconAlternativeText} class="slds-m-left_x-small"></lightning-icon>
+                                    </template>
+                                </div>
+                            </td>
+                        </template>
+                    </tr>
+                </template>
+            </tbody>
+        </table>
+        <div lwc:if={loading} class="slds-is-relative" style="height:3rem">
+            <lightning-spinner size="small" alternative-text="Loading"></lightning-spinner>
+        </div>
+    </div>
+</template>

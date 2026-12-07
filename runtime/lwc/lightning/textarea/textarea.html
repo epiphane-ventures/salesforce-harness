@@ -1,0 +1,12 @@
+<template>
+    <div class={formClass}>
+        <label class={labelCls} for="textarea"><abbr lwc:if={required} class="slds-required" title="required">* </abbr>{label}</label>
+        <lightning-helptext lwc:if={showHelp} content={fieldLevelHelp}></lightning-helptext>
+        <div class="slds-form-element__control">
+            <textarea id="textarea" class="slds-textarea" name={name} placeholder={placeholder}
+                required={required} disabled={disabled} readonly={readOnly} maxlength={maxLength} minlength={minLength}
+                aria-describedby="help" oninput={handleInput} onfocus={handleFocus} onblur={handleBlur}></textarea>
+        </div>
+        <div lwc:if={helpMessage} id="help" class="slds-form-element__help">{helpMessage}</div>
+    </div>
+</template>

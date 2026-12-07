@@ -1,0 +1,24 @@
+<template>
+    <div class={formClass}>
+        <span lwc:if={showLabel} class="slds-form-element__label"><abbr lwc:if={required} class="slds-required" title="required">* </abbr>{label}</span>
+        <div class="slds-form-element__control">
+            <div class="slds-rich-text-editor slds-grid slds-grid_vertical slds-nowrap">
+                <div role="toolbar" class="slds-rich-text-editor__toolbar">
+                    <ul aria-label="Format text" class="slds-button-group-list">
+                        <template for:each={buttons} for:item="b">
+                            <li key={b.cmd}>
+                                <button class="slds-button slds-button_icon slds-button_icon-border-filled" type="button" title={b.title} data-cmd={b.cmd} disabled={disabled} onmousedown={keepFocus} onclick={exec}>
+                                    <svg class="slds-button__icon" aria-hidden="true"><use xlink:href={b.href}></use></svg>
+                                    <span class="slds-assistive-text">{b.title}</span>
+                                </button>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+                <div class="slds-rich-text-editor__textarea slds-grid">
+                    <div class="slds-rich-text-area__content slds-grow" style={editorStyle} contenteditable={editable} role="textbox" aria-multiline="true" aria-label={label} lwc:dom="manual" oninput={handleInput}></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</template>

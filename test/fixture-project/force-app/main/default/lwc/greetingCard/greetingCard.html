@@ -1,0 +1,15 @@
+<template>
+    <lightning-card title={label} icon-name="standard:account">
+        <div class="slds-p-around_small">
+            <img src={logo} alt="logo" class="lwc-logo">
+            <p class="lwc-name">Hello, {name}!</p>
+            <p class="lwc-tagline">{tagline}</p>
+            <p class="lwc-count">Accounts from Apex: {accountCount}</p>
+            <template for:each={rows} for:item="row">
+                <p key={row.name} class="lwc-row">{row.name}</p>
+            </template>
+            <lightning-button label="Greet" variant="brand" onclick={handleClick} class="lwc-btn"></lightning-button>
+            <c-missing-child></c-missing-child>
+        </div>
+    </lightning-card>
+</template>

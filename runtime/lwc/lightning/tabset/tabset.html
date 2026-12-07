@@ -1,0 +1,17 @@
+<template>
+    <div class={rootClass}>
+        <ul class={navClass} role="tablist">
+            <template for:each={items} for:item="t">
+                <li key={t.key} class={t.itemClass} title={t.title} role="presentation">
+                    <a class={t.linkClass} href="#" role="tab" tabindex={t.tabindex} aria-selected={t.selected} data-index={t.index} onclick={handleClick}>
+                        <span lwc:if={t.iconName} class="slds-tabs__left-icon"><lightning-icon icon-name={t.iconName} size="x-small"></lightning-icon></span>
+                        {t.label}
+                        <span lwc:if={t.showError} class="slds-tabs__right-icon"><lightning-icon icon-name="utility:error" size="x-small" variant="error"></lightning-icon></span>
+                        <span lwc:if={t.endIconName} class="slds-tabs__right-icon"><lightning-icon icon-name={t.endIconName} size="x-small"></lightning-icon></span>
+                    </a>
+                </li>
+            </template>
+        </ul>
+        <slot></slot>
+    </div>
+</template>

@@ -1,0 +1,6 @@
+<aura:component>
+    <aura:attribute name="label" type="String"/>
+    <aura:registerEvent name="onpick" type="c:selectEvt"/>
+    <aura:registerEvent name="cmpSelect" type="c:selectEvt"/>
+    <span class="slds-badge" onclick="{!c.pick}">{!v.label}</span>
+</aura:component>

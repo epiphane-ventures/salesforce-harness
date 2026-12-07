@@ -1,0 +1,17 @@
+<template>
+    <fieldset class={fieldsetClass}>
+        <legend class={legendClass}><abbr lwc:if={required} class="slds-required" title="required">* </abbr>{label}</legend>
+        <div class="slds-form-element__control">
+            <template for:each={items} for:item="o">
+                <div key={o.key} class="slds-checkbox">
+                    <input type="checkbox" name={groupName} id={o.id} value={o.value} checked={o.checked} disabled={disabled} data-index={o.index} onchange={handleChange} />
+                    <label class="slds-checkbox__label" for={o.id}>
+                        <span class="slds-checkbox_faux"></span>
+                        <span class="slds-form-element__label">{o.label}</span>
+                    </label>
+                </div>
+            </template>
+        </div>
+        <div lwc:if={helpMessage} class="slds-form-element__help">{helpMessage}</div>
+    </fieldset>
+</template>

@@ -1,0 +1,25 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="title" type="String"/>
+    <aura:attribute name="subtitle" type="String"/>
+    <aura:attribute name="email" type="String"/>
+    <aura:attribute name="memberCount" type="Integer"/>
+    <aura:attribute name="account" type="Account"/>
+    <aura:attribute name="items" type="List"/>
+    <aura:attribute name="errorMessage" type="String"/>
+    <aura:attribute name="showDetails" type="Boolean"/>
+    <div class="card">
+    <div class="hero">
+        <h2 class="heading">{!v.title}</h2>
+        <p>{!v.subtitle}</p>
+    </div>
+    <div class="body">
+        <aura:if isTrue="{!v.errorMessage}"><div class="err">{!v.errorMessage}</div></aura:if>
+        <p>Contact: <a href="{!'mailto:' + v.email}">{!v.email}</a> · Members: {!v.memberCount}</p>
+        <p>Account: {!v.account.Name} ({!v.account.Phone})</p>
+        <ul>
+            <aura:iteration items="{!v.items}" var="it"><li>{!it.Name} — {!it.Status}</li></aura:iteration>
+        </ul>
+        <lightning:button variant="brand" label="Primary action"/>
+    </div>
+    </div>
+</aura:component>

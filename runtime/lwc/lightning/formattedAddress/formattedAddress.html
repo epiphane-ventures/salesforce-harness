@@ -1,0 +1,8 @@
+<template>
+    <a lwc:if={isLink} href={href} target="_blank">
+        <template for:each={lines} for:item="l"><div key={l.key} class="slds-truncate">{l.text}</div></template>
+    </a>
+    <template lwc:else>
+        <template for:each={lines} for:item="l"><div key={l.key} class="slds-truncate">{l.text}</div></template>
+    </template>
+</template>

@@ -1,0 +1,16 @@
+<template>
+    <div class={formClass}>
+        <label class={labelCls} for="slider">
+            <span class="slds-slider-label">
+                <span class="slds-slider-label__label">{label}</span>
+                <span class="slds-slider-label__range">{rangeText}</span>
+            </span>
+        </label>
+        <div class="slds-form-element__control">
+            <div class={sliderClass}>
+                <input type="range" id="slider" class="slds-slider__range" min={min} max={max} step={step} value={value} disabled={disabled} oninput={handleInput} />
+                <span class="slds-slider__value" aria-hidden="true">{value}</span>
+            </div>
+        </div>
+    </div>
+</template>

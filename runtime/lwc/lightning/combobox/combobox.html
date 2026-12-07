@@ -1,0 +1,41 @@
+<template>
+    <div class={formClass}>
+        <label class={labelCls} for="combobox"><abbr lwc:if={required} class="slds-required" title="required">* </abbr>{label}</label>
+        <lightning-helptext lwc:if={showHelp} content={fieldLevelHelp}></lightning-helptext>
+        <div class="slds-form-element__control">
+            <div class="slds-combobox_container">
+                <div class={comboClass}>
+                    <div class="slds-combobox__form-element slds-input-has-icon slds-input-has-icon_right" role="none">
+                        <input type="text" id="combobox" class="slds-input slds-combobox__input" role="combobox" readonly
+                            name={name} value={displayLabel} placeholder={placeholder} disabled={disabled} autocomplete="off"
+                            aria-controls="listbox" aria-expanded={expanded} aria-haspopup="listbox" aria-describedby="help"
+                            onclick={toggle} onkeydown={handleKey} onfocus={handleFocus} onblur={handleBlur} />
+                        <span class="slds-icon_container slds-icon-utility-down slds-input__icon slds-input__icon_right">
+                            <svg class="slds-icon slds-icon_x-small slds-icon-text-default" aria-hidden="true"><use xlink:href={downHref}></use></svg>
+                        </span>
+                    </div>
+                    <div id="listbox" class={dropdownClass} role="listbox" onmousedown={keepFocus}>
+                        <ul class="slds-listbox slds-listbox_vertical" role="presentation">
+                            <template for:each={items} for:item="opt">
+                                <li key={opt.key} role="presentation" class="slds-listbox__item">
+                                    <div class={opt.cls} role="option" aria-selected={opt.ariaSelected} data-index={opt.index} onclick={handleSelect}>
+                                        <span class="slds-media__figure slds-listbox__option-icon">
+                                            <span lwc:if={opt.selected} class="slds-icon_container slds-icon-utility-check slds-current-color">
+                                                <svg class="slds-icon slds-icon_x-small" aria-hidden="true"><use xlink:href={checkHref}></use></svg>
+                                            </span>
+                                        </span>
+                                        <span class="slds-media__body">
+                                            <span class="slds-truncate" title={opt.label}>{opt.label}</span>
+                                            <span lwc:if={opt.description} class="slds-listbox__option-meta">{opt.description}</span>
+                                        </span>
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div lwc:if={helpMessage} id="help" class="slds-form-element__help">{helpMessage}</div>
+    </div>
+</template>

@@ -1,0 +1,4 @@
+.THIS .site-header { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; background: #222; color: #fff; }
+.THIS .site-nav { background: #eee; }
+.THIS .site-main { padding: 1rem; }
+.THIS .site-footer { padding: 1rem; background: #222; color: #ccc; }

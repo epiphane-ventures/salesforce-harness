@@ -1,0 +1,9 @@
+<template>
+    <span class="slds-badge">
+        <span lwc:if={iconLeft} class="slds-badge__icon slds-badge__icon_left">
+            <lightning-icon icon-name={iconName} size="xx-small" alternative-text={iconAlternativeText}></lightning-icon>
+        </span>{label}<span lwc:if={iconRight} class="slds-badge__icon slds-badge__icon_right">
+            <lightning-icon icon-name={iconName} size="xx-small" alternative-text={iconAlternativeText}></lightning-icon>
+        </span>
+    </span>
+</template>

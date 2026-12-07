@@ -1,0 +1,21 @@
+{
+  "name": "sf-harness",
+  "version": "0.1.0",
+  "description": "Local offline viewer for Salesforce DX projects: renders Aura and LWC components without an org.",
+  "license": "MIT",
+  "private": true,
+  "bin": {
+    "sf-harness": "harness.js"
+  },
+  "scripts": {
+    "start": "node harness.js",
+    "test": "node --test test/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@salesforce-ux/design-system": "^2.264.3",
+    "lwc": "^9.6.1"
+  }
+}

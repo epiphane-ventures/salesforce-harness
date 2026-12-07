@@ -1,0 +1,10 @@
+<aura:component extends="c:basePanel">
+    <aura:set attribute="heading" value="Detail heading"/>
+    <aura:set attribute="footer"><em class="ft">Footer from child</em></aura:set>
+    <aura:attribute name="msg" type="String"/>
+    <aura:handler name="init" value="{!this}" action="{!c.init}"/>
+    <p class="child-msg">{!v.msg}</p>
+    <aura:method name="shout" action="{!c.doShout}">
+        <aura:attribute name="word" type="String"/>
+    </aura:method>
+</aura:component>

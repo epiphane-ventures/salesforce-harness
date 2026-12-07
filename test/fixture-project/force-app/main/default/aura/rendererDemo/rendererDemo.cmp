@@ -1,0 +1,4 @@
+<aura:component>
+    <aura:attribute name="ticks" type="Integer" default="0"/>
+    <div class="renderer-demo">Ticks: {!v.ticks}</div>
+</aura:component>

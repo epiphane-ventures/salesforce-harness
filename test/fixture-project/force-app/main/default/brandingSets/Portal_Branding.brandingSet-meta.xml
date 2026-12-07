@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<BrandingSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brandingSetProperty>
+        <propertyName>ActionColor</propertyName>
+        <propertyValue>#2e844a</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>LinkColor</propertyName>
+        <propertyValue>#2e844a</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>TextColor</propertyName>
+        <propertyValue>#1b1b1b</propertyValue>
+    </brandingSetProperty>
+    <brandingSetProperty>
+        <propertyName>PrimaryFont</propertyName>
+        <propertyValue>Georgia, serif</propertyValue>
+    </brandingSetProperty>
+    <masterLabel>Portal Branding</masterLabel>
+    <type>Sample</type>
+</BrandingSet>

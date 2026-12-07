@@ -1,0 +1,11 @@
+<template>
+    <li class={itemClass}>
+        <a href={linkHref} class="slds-nav-vertical__action" aria-current={current} onclick={handleClick}>
+            <svg lwc:if={iconName} class="slds-icon slds-icon_x-small slds-icon-text-default slds-m-right_x-small" aria-hidden="true"><use xlink:href={svgHref}></use></svg>
+            {label}
+            <span lwc:if={hasBadge} class="slds-badge slds-col_bump-left">
+                <span class="slds-assistive-text">(</span>{badgeCount}<span class="slds-assistive-text">{assistiveText})</span>
+            </span>
+        </a>
+    </li>
+</template>

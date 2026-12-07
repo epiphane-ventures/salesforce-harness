@@ -1,0 +1,39 @@
+<template>
+    <div class={wrapperClass}>
+        <span lwc:if={showLabel} class="slds-form-element__label">{label}</span>
+        <div class="slds-form-element__control">
+            <div class="slds-form-element__static">
+                <template lwc:if={isBoolean}>
+                    <lightning-input type="checkbox" label={label} variant="label-hidden" checked={checked} disabled></lightning-input>
+                </template>
+                <template lwc:elseif={isNumber}>
+                    <lightning-formatted-number value={value} format-style={numberStyle}></lightning-formatted-number>
+                </template>
+                <template lwc:elseif={isDate}>
+                    <lightning-formatted-date-time value={value}></lightning-formatted-date-time>
+                </template>
+                <template lwc:elseif={isDateTime}>
+                    <lightning-formatted-date-time value={value} year="numeric" month="numeric" day="numeric" hour="numeric" minute="2-digit"></lightning-formatted-date-time>
+                </template>
+                <template lwc:elseif={isUrl}>
+                    <lightning-formatted-url value={value} target="_blank"></lightning-formatted-url>
+                </template>
+                <template lwc:elseif={isEmail}>
+                    <lightning-formatted-email value={value}></lightning-formatted-email>
+                </template>
+                <template lwc:elseif={isPhone}>
+                    <lightning-formatted-phone value={value}></lightning-formatted-phone>
+                </template>
+                <template lwc:elseif={isRichText}>
+                    <lightning-formatted-rich-text value={value}></lightning-formatted-rich-text>
+                </template>
+                <template lwc:elseif={isReference}>
+                    <a href={recordHref} onclick={preventNav}>{text}</a>
+                </template>
+                <template lwc:else>
+                    <lightning-formatted-text value={text}></lightning-formatted-text>
+                </template>
+            </div>
+        </div>
+    </div>
+</template>

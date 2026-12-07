@@ -1,0 +1,27 @@
+<aura:component controller="AccountListController" implements="force:hasRecordId,flexipage:availableForAllPageTypes" access="global">
+    <ltng:require styles="{!$Resource.PortalTheme + '/css/theme.css'}" scripts="{!$Resource.ExtraLib + '/js/extra.js'}" afterScriptsLoaded="{!c.scriptsLoaded}"/>
+    <aura:attribute name="title" type="String" default="Accounts"/>
+    <aura:attribute name="accounts" type="List" default="[]"/>
+    <aura:attribute name="showList" type="Boolean" default="true"/>
+    <aura:attribute name="count" type="Integer" default="0"/>
+    <aura:attribute name="libStatus" type="String" default="loading"/>
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+    <aura:handler name="change" value="{!v.count}" action="{!c.countChanged}"/>
+    <aura:handler name="cmpSelect" event="c:selectEvt" action="{!c.onSelect}"/>
+    <aura:handler event="c:refreshAppEvt" action="{!c.onRefresh}"/>
+    <div class="portal-banner">
+        <img src="{!$Resource.PortalTheme + '/img/logo.svg'}" alt="logo"/>
+        {!$Label.c.Welcome_Title}, <span aura:id="titleSpan" class="{!'title ' + (v.showList ? 'is-open' : 'is-closed')}">{!v.title}</span>
+    </div>
+    <p class="lib">Library: {!v.libStatus}</p>
+    <button aura:id="toggleBtn" class="slds-button slds-button_neutral" onclick="{!c.toggle}">Toggle list ({!v.count})</button>
+    <aura:if isTrue="{!v.showList}">
+        <ul class="acc-list">
+            <aura:iteration items="{!v.accounts}" var="acc" indexVar="i">
+                <li class="acc-row" data-index="{!i}">{!i + 1}. {!acc.Name} <c:accountBadge label="{!acc.Tier__c}" onpick="{!c.onBadgePick}"/></li>
+            </aura:iteration>
+        </ul>
+        <aura:set attribute="else"><p class="empty">List hidden</p></aura:set>
+    </aura:if>
+    <p class="save-label">{!$Label.c.Save_Button}</p>
+</aura:component>

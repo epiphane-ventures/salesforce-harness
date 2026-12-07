@@ -1,0 +1,16 @@
+<template>
+    <li class="slds-accordion__list-item">
+        <section class={sectionClass}>
+            <div class="slds-accordion__summary">
+                <h2 class="slds-accordion__summary-heading">
+                    <button class="slds-button slds-button_reset slds-accordion__summary-action" type="button" aria-controls="content" aria-expanded={expanded} title={label} onclick={handleToggle}>
+                        <svg class="slds-accordion__summary-action-icon slds-button__icon slds-button__icon_left" aria-hidden="true"><use xlink:href={switchHref}></use></svg>
+                        <span class="slds-accordion__summary-content">{label}</span>
+                    </button>
+                </h2>
+                <slot name="actions"></slot>
+            </div>
+            <div class="slds-accordion__content" id="content"><slot></slot></div>
+        </section>
+    </li>
+</template>

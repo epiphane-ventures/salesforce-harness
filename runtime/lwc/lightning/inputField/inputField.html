@@ -1,0 +1,28 @@
+<template>
+    <div class={fieldClass} lwc:if={ready}>
+        <template lwc:if={isPicklist}>
+            <lightning-combobox data-input label={label} options={options} value={_value} required={isRequired}
+                disabled={disabled} read-only={isReadOnly} variant={variant} placeholder="--None--" onchange={handleChange}></lightning-combobox>
+        </template>
+        <template lwc:elseif={isMultiPicklist}>
+            <lightning-dual-listbox data-input label={label} options={options} value={multiValue} required={isRequired}
+                disabled={disabled} variant={variant} onchange={handleChange}></lightning-dual-listbox>
+        </template>
+        <template lwc:elseif={isBoolean}>
+            <lightning-input data-input type="checkbox" label={label} checked={checked} required={isRequired}
+                disabled={disabled} variant={variant} onchange={handleChange}></lightning-input>
+        </template>
+        <template lwc:elseif={isRichText}>
+            <lightning-input-rich-text data-input label={label} label-visible value={textValue} required={isRequired}
+                disabled={disabled} read-only={isReadOnly} onchange={handleChange}></lightning-input-rich-text>
+        </template>
+        <template lwc:elseif={isTextArea}>
+            <lightning-textarea data-input label={label} value={textValue} required={isRequired}
+                disabled={disabled} read-only={isReadOnly} variant={variant} onchange={handleChange}></lightning-textarea>
+        </template>
+        <template lwc:else>
+            <lightning-input data-input type={inputType} label={label} value={textValue} required={isRequired} formatter={formatter} step={step}
+                placeholder={placeholder} disabled={disabled} read-only={isReadOnly} variant={variant} onchange={handleChange}></lightning-input>
+        </template>
+    </div>
+</template>

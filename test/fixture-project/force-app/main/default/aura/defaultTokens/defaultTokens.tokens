@@ -1,0 +1,5 @@
+<aura:tokens>
+    <aura:importTokens name="forceCommunity:base"/>
+    <aura:token name="cardRadius" value="12px"/>
+    <aura:token name="heroBackground" value="{!colorBrand}"/>
+</aura:tokens>

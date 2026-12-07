@@ -1,0 +1,33 @@
+<template>
+    <template lwc:if={isEdit}>
+        <lightning-record-edit-form object-api-name={objName} record-id={recordId} record-type-id={recordTypeId} density={density}
+            onsubmit={handleSubmit} onsuccess={handleSuccess} onerror={handleError} onload={handleLoad}>
+            <lightning-messages></lightning-messages>
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <template for:each={fieldItems} for:item="f">
+                    <div key={f.key} class={f.cls}>
+                        <lightning-input-field field-name={f.name}></lightning-input-field>
+                    </div>
+                </template>
+            </div>
+            <div class="slds-m-top_medium slds-align_absolute-center">
+                <lightning-button label="Cancel" class="slds-m-right_x-small" onclick={handleCancel}></lightning-button>
+                <lightning-button label="Save" variant="brand" type="submit"></lightning-button>
+            </div>
+        </lightning-record-edit-form>
+    </template>
+    <template lwc:else>
+        <lightning-record-view-form object-api-name={objName} record-id={recordId} density={density} onload={handleLoad}>
+            <div lwc:if={canEdit} class="slds-clearfix">
+                <lightning-button-icon icon-name="utility:edit" alternative-text="Edit" variant="bare" class="slds-float_right" onclick={startEdit}></lightning-button-icon>
+            </div>
+            <div class="slds-grid slds-wrap slds-gutters_small">
+                <template for:each={fieldItems} for:item="f">
+                    <div key={f.key} class={f.cls}>
+                        <lightning-output-field field-name={f.name}></lightning-output-field>
+                    </div>
+                </template>
+            </div>
+        </lightning-record-view-form>
+    </template>
+</template>

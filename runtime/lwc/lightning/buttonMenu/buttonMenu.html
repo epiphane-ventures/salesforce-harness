@@ -1,0 +1,14 @@
+<template>
+    <div class={triggerClass}>
+        <button class={buttonClass} type="button" title={computedTitle} disabled={disabled} aria-haspopup="true" aria-expanded={expanded} onclick={toggle}>
+            {label}<svg class={svgClass} aria-hidden="true"><use xlink:href={href}></use></svg>
+            <span class="slds-assistive-text">{alternativeText}</span>
+        </button>
+        <div class={dropdownClass}>
+            <div lwc:if={isLoading} class="slds-is-relative slds-p-around_large">
+                <lightning-spinner size="small" alternative-text={loadingStateAlternativeText}></lightning-spinner>
+            </div>
+            <ul class="slds-dropdown__list" role="menu"><slot></slot></ul>
+        </div>
+    </div>
+</template>

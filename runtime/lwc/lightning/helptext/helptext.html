@@ -1,0 +1,11 @@
+<template>
+    <div class="slds-form-element__icon" style="position:relative;display:inline-block;vertical-align:middle;padding-top:0">
+        <button class="slds-button slds-button_icon" type="button" aria-describedby="tip" onmouseenter={show} onmouseleave={hide} onfocus={show} onblur={hide} onclick={toggle}>
+            <svg class={svgClass} aria-hidden="true"><use xlink:href={href}></use></svg>
+            <span class="slds-assistive-text">{alternativeText}</span>
+        </button>
+        <div lwc:if={visible} id="tip" class="slds-popover slds-popover_tooltip slds-nubbin_bottom-left" role="tooltip" style="position:absolute;bottom:1.85rem;left:-0.95rem;width:max-content;max-width:20rem;z-index:9000">
+            <div class="slds-popover__body">{content}</div>
+        </div>
+    </div>
+</template>

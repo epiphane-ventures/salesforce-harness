@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NavigationMenu xmlns="http://soap.sforce.com/2006/04/metadata">
+    <container>Site</container><containerType>Network</containerType><label>Main Menu</label>
+    <navigationMenuItem><label>Home</label><position>0</position><publiclyAvailable>true</publiclyAvailable><target>/</target><type>InternalLink</type></navigationMenuItem>
+    <navigationMenuItem><label>Orders</label><position>1</position><publiclyAvailable>false</publiclyAvailable><target>/orders</target><type>InternalLink</type></navigationMenuItem>
+    <navigationMenuItem><label>Support</label><position>2</position><publiclyAvailable>true</publiclyAvailable><target>/support</target><type>InternalLink</type></navigationMenuItem>
+</NavigationMenu>

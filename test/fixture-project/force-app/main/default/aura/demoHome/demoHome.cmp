@@ -1,0 +1,16 @@
+<aura:component implements="forceCommunity:availableForAllPageTypes">
+    <aura:attribute name="dynBody" type="Aura.Component[]"/>
+    <aura:attribute name="status" type="String" default="idle"/>
+    <aura:dependency resource="markup://c:accountBadge"/>
+    <c:detailPanel aura:id="detail"/>
+    <div class="actions">
+        <button class="shout" onclick="{!c.shout}">Shout</button>
+        <button class="fire-app" onclick="{!c.fireApp}">Fire app event</button>
+        <button class="create" onclick="{!c.create}">Create badge</button>
+        <button class="toast" onclick="{!c.toast}">Toast</button>
+    </div>
+    <div class="dyn">{!v.dynBody}</div>
+    <p class="status">{!v.status}</p>
+    <c:accountList aura:id="list" title="Home accounts"/>
+    <c:rendererDemo/>
+</aura:component>

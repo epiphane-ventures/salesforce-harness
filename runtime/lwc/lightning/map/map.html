@@ -1,0 +1,15 @@
+<template>
+    <div class="slds-box slds-theme_shade" style="min-height:12rem">
+        <div class="slds-text-title_caps slds-m-bottom_small">Map preview ({count})</div>
+        <ul class="slds-has-dividers_bottom-space">
+            <template for:each={markers} for:item="m">
+                <li key={m.key} class="slds-item" data-index={m.index} onclick={handleSelect}>
+                    <lightning-icon icon-name="standard:address" size="small" class="slds-m-right_x-small"></lightning-icon>
+                    <strong>{m.title}</strong>
+                    <div class="slds-text-color_weak">{m.address}</div>
+                    <div lwc:if={m.description} class="slds-text-body_small">{m.description}</div>
+                </li>
+            </template>
+        </ul>
+    </div>
+</template>

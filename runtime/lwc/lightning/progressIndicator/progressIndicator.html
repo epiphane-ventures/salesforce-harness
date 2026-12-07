@@ -1,0 +1,23 @@
+<template>
+    <template lwc:if={isPath}>
+        <div class="slds-path">
+            <div class="slds-grid slds-path__track">
+                <div class="slds-grid slds-path__scroller-container">
+                    <div class="slds-path__scroller">
+                        <div class="slds-path__scroller_inner">
+                            <ul class="slds-path__nav" role="listbox" aria-orientation="horizontal"><slot></slot></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+    <template lwc:else>
+        <div class={progressClass}>
+            <ol class="slds-progress__list"><slot></slot></ol>
+            <div class="slds-progress-bar slds-progress-bar_x-small" aria-valuemin="0" aria-valuemax="100" role="progressbar">
+                <span class="slds-progress-bar__value" style={barStyle}></span>
+            </div>
+        </div>
+    </template>
+</template>

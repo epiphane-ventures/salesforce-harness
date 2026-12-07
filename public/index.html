@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF Harness</title>
+<link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+<header class="gh">
+  <span class="gh__waffle" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="brand">SF Harness</span>
+  <span class="project" id="project">Loading project...</span>
+</header>
+<div class="app">
+  <aside class="side">
+    <div class="tabs" id="kindTabs">
+      <button data-kind="aura" class="is-active">Aura <span class="count" id="countAura"></span></button>
+      <button data-kind="lwc">LWC <span class="count" id="countLwc"></span></button>
+      <button data-kind="flexipage">Pages <span class="count" id="countPages"></span></button>
+    </div>
+    <div class="side__search">
+      <input id="search" type="search" placeholder="Filter by name...  ( / )" autocomplete="off">
+      <div class="filters" id="filters"></div>
+    </div>
+    <ul class="list" id="list"></ul>
+  </aside>
+
+  <main class="main">
+    <div class="toolbar">
+      <div class="title" id="title">Pick a component</div>
+      <div class="toolbar__controls">
+        <label>Width
+          <select id="width">
+            <option value="">Full</option>
+            <option value="1280">Desktop 1280</option>
+            <option value="1024">Laptop 1024</option>
+            <option value="768">Tablet 768</option>
+            <option value="375">Mobile 375</option>
+          </select>
+        </label>
+        <label>Site frame <select id="frame"><option value="">None</option></select></label>
+        <label>Menu <select id="menu"><option value="">Default</option></select></label>
+        <label>SLDS <select id="slds"><option value="builtin">Built-in</option><option value="none">None</option></select></label>
+        <button id="reload" title="Reload preview (R)">Reload</button>
+        <button id="checkAll" title="Render every item in the current list and summarise problems">Check all</button>
+        <button id="clean" class="brand-btn" title="Show only the preview, full screen (F). Esc to leave.">Clean view</button>
+        <a id="openTab" target="_blank" title="Open preview in a new tab">Open in tab</a>
+      </div>
+    </div>
+    <div class="stage" id="stage">
+      <div class="frameWrap" id="frameWrap"><iframe id="preview" title="preview"></iframe></div>
+    </div>
+    <div class="panel is-collapsed" id="panel">
+      <div class="panel__tabs" id="panelTabs">
+        <button data-panel="attrs" class="is-active">Attributes</button>
+        <button data-panel="apex">Server calls <span class="count" id="countApex"></span></button>
+        <button data-panel="problems">Problems <span class="count warn" id="countProblems"></span></button>
+        <button data-panel="check">Check all</button>
+        <button data-panel="source">Source</button>
+        <button data-panel="branding">Branding</button>
+        <button data-panel="css">Custom CSS</button>
+        <button data-panel="settings">Settings</button>
+        <span class="spacer"></span>
+        <button id="togglePanel" title="Show / hide panel">&#9652;</button>
+      </div>
+      <div class="panel__body">
+        <section data-panel="attrs" class="is-active">
+          <div class="hint">Attribute values for this preview. Edit and press Apply.</div>
+          <div id="attrs" class="attrs"></div>
+          <div class="row"><button id="applyAttrs" class="primary">Apply</button> <button id="resetAttrs">Reset</button></div>
+        </section>
+        <section data-panel="apex">
+          <div class="split">
+            <ul id="apexList" class="apexList"></ul>
+            <div class="apexEdit">
+              <div id="apexTitle" class="hint">Server calls made by the preview appear here. Click one to edit the sample data it returns.</div>
+              <textarea id="apexJson" spellcheck="false" placeholder="Sample data (JSON)"></textarea>
+              <div class="row"><button id="apexSave" class="primary">Save and reload</button> <button id="apexReset">Use generated data</button> <span id="apexMsg" class="msg"></span></div>
+            </div>
+          </div>
+        </section>
+        <section data-panel="problems"><ul id="problems" class="problems"></ul></section>
+        <section data-panel="check"><div id="check" class="check"><div class="hint">Press "Check all" in the toolbar to render every item in the list on the left, one after another, and get a summary of errors and of tags that are not available offline.</div></div></section>
+        <section data-panel="source"><div id="sourceTabs" class="sourceTabs"></div><pre id="source" class="source"></pre></section>
+        <section data-panel="branding">
+          <div class="hint">Branding values feed the design tokens used by <code>t()</code> / <code>token()</code> in component CSS and the <code>--lwc-*</code> CSS variables. They come from branding set files in the project, and you can change any of them here. Changes are saved on this machine only, per project folder.</div>
+          <div class="row brandHead"><label>Branding set <select id="brandSet"></select></label><span id="brandInfo" class="msg"></span></div>
+          <table class="brandTable"><thead><tr><th>Property</th><th>Value</th><th>Tokens it sets (comma separated)</th></tr></thead><tbody id="brandRows"></tbody></table>
+          <div class="row"><button id="brandAdd">Add property</button> <button id="brandSave" class="primary">Save and reload</button> <button id="brandReset">Undo my changes</button> <span id="brandMsg" class="msg"></span></div>
+        </section>
+        <section data-panel="css">
+          <div class="hint">CSS added after all other styles in every preview. Useful for trying out colours and fonts. Saved on this machine only.</div>
+          <textarea id="customCss" spellcheck="false" placeholder=".slds-button_brand { background: #0b5cab; }"></textarea>
+          <div class="row"><button id="saveCss" class="primary">Save and reload</button> <span id="cssMsg" class="msg"></span></div>
+        </section>
+        <section data-panel="settings">
+          <label class="setting">Server call delay (ms) <input id="latency" type="number" min="0" step="50"></label>
+          <label class="setting">Default record Id <input id="recordId" type="text" placeholder="001000000000001AAA"></label>
+          <label class="setting">Object for record data <input id="objectApiName" type="text" placeholder="Account"></label>
+          <label class="setting">Sample values for empty attributes
+            <select id="sampleValues"><option value="all">All components</option><option value="root">Previewed component only</option><option value="off">Off</option></select></label>
+          <label class="setting"><input id="hideBadge" type="checkbox"> Hide the problems badge inside the preview</label>
+          <div class="row"><button id="saveSettings" class="primary">Save</button> <span id="settingsMsg" class="msg"></span></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</div>
+<button id="exitClean" class="exitClean" title="Leave clean view (Esc)">Exit clean view</button>
+<script src="/app/app.js"></script>
+</body>
+</html>

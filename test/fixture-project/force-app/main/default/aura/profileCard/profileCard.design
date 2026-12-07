@@ -1,0 +1,3 @@
+<design:component label="Profile Card">
+    <design:attribute name="subtitle" label="Subtitle" default="Everything about your account in one place"/>
+</design:component>

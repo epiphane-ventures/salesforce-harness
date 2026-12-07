@@ -1,0 +1,11 @@
+<aura:component implements="flexipage:availableForRecordHome,force:hasRecordId">
+    <aura:attribute name="lastGreeting" type="String" default="none"/>
+    <c:greetingCard aura:id="lwcChild" name="Aura parent" ongreet="{!c.onGreet}"/>
+    <p class="last-greeting">Last greeting: {!v.lastGreeting}</p>
+    <lightning:card title="Lightning card">
+        <lightning:input aura:id="nameInput" label="Your name" value="{!v.lastGreeting}"/>
+        <lightning:button label="Brand button" variant="brand" onclick="{!c.onBtn}"/>
+        <lightning:icon iconName="utility:settings" size="small"/>
+    </lightning:card>
+    <some:unknownThing label="x">Inside unknown</some:unknownThing>
+</aura:component>

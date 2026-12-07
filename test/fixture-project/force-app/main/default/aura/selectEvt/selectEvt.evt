@@ -1,0 +1,1 @@
+<aura:event type="COMPONENT"><aura:attribute name="label" type="String"/></aura:event>

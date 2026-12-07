@@ -1,0 +1,31 @@
+<template>
+    <fieldset class={fieldsetClass}>
+        <legend class={legendClass}><abbr lwc:if={required} class="slds-required" title="required">* </abbr>{label}</legend>
+        <div class="slds-form-element__control">
+            <template lwc:if={isButton}>
+                <div class="slds-radio_button-group">
+                    <template for:each={items} for:item="o">
+                        <span key={o.key} class="slds-button slds-radio_button">
+                            <input type="radio" name={groupName} id={o.id} value={o.value} checked={o.checked} disabled={disabled} data-index={o.index} onchange={handleChange} onblur={handleBlur} />
+                            <label class="slds-radio_button__label" for={o.id}>
+                                <span class="slds-radio_faux">{o.label}</span>
+                            </label>
+                        </span>
+                    </template>
+                </div>
+            </template>
+            <template lwc:else>
+                <template for:each={items} for:item="o">
+                    <span key={o.key} class="slds-radio">
+                        <input type="radio" name={groupName} id={o.id} value={o.value} checked={o.checked} disabled={disabled} data-index={o.index} onchange={handleChange} onblur={handleBlur} />
+                        <label class="slds-radio__label" for={o.id}>
+                            <span class="slds-radio_faux"></span>
+                            <span class="slds-form-element__label">{o.label}</span>
+                        </label>
+                    </span>
+                </template>
+            </template>
+        </div>
+        <div lwc:if={helpMessage} class="slds-form-element__help">{helpMessage}</div>
+    </fieldset>
+</template>

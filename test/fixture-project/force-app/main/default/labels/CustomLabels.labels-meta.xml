@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels><fullName>Welcome_Title</fullName><language>en_US</language><protected>false</protected><shortDescription>Welcome</shortDescription><value>Welcome back</value></labels>
+    <labels><fullName>Save_Button</fullName><language>en_US</language><protected>false</protected><shortDescription>Save</shortDescription><value>Save &amp; continue</value></labels>
+    <labels><fullName>Greeting_Text</fullName><language>en_US</language><protected>false</protected><shortDescription>Greeting</shortDescription><value>Hello from a label</value></labels>
+</CustomLabels>

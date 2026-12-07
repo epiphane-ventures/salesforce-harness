@@ -1,0 +1,10 @@
+<template>
+    <div class="slds-box slds-theme_shade">
+        <div class="slds-text-title_caps">Flow</div>
+        <div class="slds-text-heading_small slds-m-vertical_x-small">{flowApiName}</div>
+        <p class="slds-text-color_weak slds-m-bottom_small">Flows do not run in this viewer. Use the buttons to send a status change.</p>
+        <lightning-button label="Finish" variant="brand" onclick={finish} class="slds-m-right_x-small"></lightning-button>
+        <lightning-button label="Finish (screen)" onclick={finishScreen} class="slds-m-right_x-small"></lightning-button>
+        <lightning-button label="Error" variant="destructive-text" onclick={error}></lightning-button>
+    </div>
+</template>

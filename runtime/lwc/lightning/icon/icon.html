@@ -1,0 +1,8 @@
+<template>
+    <span class={containerClass} title={tooltip}>
+        <svg class={iconClass} aria-hidden="true">
+            <use xlink:href={href}></use>
+        </svg>
+        <span lwc:if={alternativeText} class="slds-assistive-text">{alternativeText}</span>
+    </span>
+</template>

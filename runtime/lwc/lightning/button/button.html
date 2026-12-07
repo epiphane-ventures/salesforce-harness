@@ -1,0 +1,5 @@
+<template>
+    <button class={computedClass} type="button" name={name} value={value} title={title} disabled={disabled} accesskey={accessKey} onclick={handleClick}>
+        <svg lwc:if={showLeftIcon} class={leftIconClass} aria-hidden="true"><use xlink:href={iconHref}></use></svg>{label}<svg lwc:if={showRightIcon} class={rightIconClass} aria-hidden="true"><use xlink:href={iconHref}></use></svg>
+    </button>
+</template>
